@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitki Bakım Asistanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Seranda bugün<br>kim susamış?</h1>
+    <p id="summary">Bitkiler yükleniyor…</p>
+  </header>
+
+  <form id="add-form">
+    <input name="name" placeholder="Bitkinin adı (ör. Pofuduk)" required maxlength="60">
+    <input name="species" placeholder="Türü (ör. Paşa kılıcı)" maxlength="60">
+    <label>Kaç günde bir?
+      <input name="interval_days" type="number" min="1" max="60" value="7" required>
+    </label>
+    <button type="submit">Bitkiyi ekle</button>
+  </form>
+  <p id="error" role="alert"></p>
+
+  <main id="garden"></main>
+  <script src="app.js"></script>
+</body>
+</html>

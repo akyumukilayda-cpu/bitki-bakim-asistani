@@ -1,0 +1,50 @@
+:root {
+  --bg: #e4ece0; --ink: #1d3527; --soft: #5b7363;
+  --leaf: #3f7d4e; --thirsty: #b97a14; --pot: #a8603a; --card: #f3f7f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14211a; --ink: #dfeadf; --soft: #93ab9a; --leaf: #6fb07e; --thirsty: #e0a43a; --pot: #c27a52; --card: #1c2d23; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+  background: var(--bg); color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  max-width: 1100px; margin-inline: auto;
+}
+h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; line-height: .95; letter-spacing: -.03em; margin: 0 0 .6rem; }
+#summary { color: var(--soft); font-size: 1.15rem; margin: 0 0 2rem; }
+
+#add-form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; }
+#add-form input, #add-form button { font: inherit; padding: .65rem .9rem; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); }
+#add-form label { display: flex; align-items: center; gap: .5rem; color: var(--soft); }
+#add-form label input { width: 5rem; }
+#add-form button { background: var(--ink); color: var(--bg); font-weight: 600; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--thirsty); outline-offset: 2px; }
+#error { color: var(--thirsty); min-height: 1.4em; }
+
+#garden { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+.plant { background: var(--card); border-radius: 28px 28px 10px 10px; padding: 1rem 1.2rem 1.2rem; }
+.plant svg { width: 100%; height: 150px; }
+.plant h2 { margin: .3rem 0 0; font-size: 1.35rem; }
+.plant .species { color: var(--soft); margin: 0; }
+.plant .status { margin: .6rem 0; font-weight: 600; }
+.plant.thirsty .status { color: var(--thirsty); }
+.bar { height: 6px; background: color-mix(in srgb, var(--ink) 12%, transparent); border-radius: 3px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--leaf); }
+.plant.thirsty .bar span { background: var(--thirsty); }
+.actions { display: flex; gap: .5rem; margin-top: .9rem; }
+.actions button { font: inherit; border: 0; border-radius: 999px; padding: .5rem 1rem; cursor: pointer; }
+.water { background: var(--leaf); color: #fff; font-weight: 600; flex: 1; }
+.remove { background: transparent; color: var(--soft); }
+
+/* Bitki çizimi: --t (0 = taze, 1+ = susuz) değerine göre yapraklar düşer ve solar */
+.foliage { filter: saturate(calc(1 - var(--t) * .75)); transition: filter .8s; }
+.foliage path { fill: var(--leaf); transform-box: fill-box; transition: transform .8s; }
+.leaf-l { transform-origin: right bottom; transform: rotate(calc(var(--t) * -55deg)); }
+.leaf-r { transform-origin: left bottom; transform: rotate(calc(var(--t) * 55deg)); }
+.stem { stroke: var(--leaf); }
+.pot { fill: var(--pot); }
+.plant.drink .foliage { animation: perk .7s ease-out; }
+@keyframes perk { 40% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
